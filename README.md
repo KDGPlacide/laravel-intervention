@@ -1,58 +1,190 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Plateforme de gestion des interventions
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Application web de gestion et de suivi des interventions techniques. Elle permet de centraliser les demandes, de suivre leur avancement, d'affecter les interventions aux techniciens et de contrôler les délais de réalisation.
 
-## About Laravel
+## Présentation du projet
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Cette plateforme a été développée avec Laravel. Elle propose un espace de gestion pour les administrateurs, les techniciens et les utilisateurs, avec des fonctionnalités adaptées aux responsabilités de chaque profil.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fonctionnalités principales
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Gestion des interventions
 
-## Learning Laravel
+- Création, consultation, modification et suppression des interventions selon les autorisations.
+- Génération et gestion des références des interventions.
+- Définition du titre, de la description et du niveau de priorité.
+- Suivi du statut : en attente, en cours, terminée ou annulée.
+- Définition d'une date d'intervention et d'une date limite.
+- Affectation des interventions aux techniciens.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Gestion des utilisateurs
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Gestion des comptes utilisateurs.
+- Attribution des rôles : Administrateur, Technicien et Utilisateur.
+- Gestion des permissions.
+- Activation et désactivation des comptes.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Suivi et traçabilité
 
-## Agentic Development
+- Historique des changements de statut.
+- Identification de l'utilisateur ayant effectué une action.
+- Notifications lors de certains événements, notamment la création et l'affectation d'interventions.
+- Détection des interventions en retard.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Tableau de bord
+
+- Statistiques sur les interventions.
+- Graphiques de suivi.
+- Indicateurs par statut et par priorité.
+- Affichage des données selon le rôle et les responsabilités de l'utilisateur.
+
+### Sécurité
+
+- Authentification des utilisateurs.
+- Contrôle des accès par rôles et permissions.
+- Politiques d'autorisation Laravel.
+- Restriction de l'accès aux interventions selon le profil.
+- Protection des opérations sensibles.
+
+## Technologies utilisées
+
+| Technologie    | Utilisation                    |
+| -------------- | ------------------------------ |
+| PHP 8.5        | Langage backend                |
+| Laravel 13     | Framework backend              |
+| Filament 5     | Interface d'administration     |
+| Livewire 4     | Interfaces interactives        |
+| Tailwind CSS 4 | Mise en forme                  |
+| MariaDB 11.8   | Base de données                |
+| DDEV           | Environnement de développement |
+| Docker         | Conteneurisation               |
+| Git et GitHub  | Gestion de versions            |
+
+## Installation et configuration
+
+### Prérequis
+
+- Git
+- Docker
+- DDEV
+- Un terminal Linux, macOS ou Windows compatible
+
+### 1. Récupérer le projet
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <URL_DU_DEPOT_GITHUB>
+cd laravel-intervention
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Démarrer l'environnement DDEV
 
-## Contributing
+```bash
+ddev start
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Installer les dépendances PHP
 
-## Code of Conduct
+```bash
+ddev composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Configurer la clé de l'application
 
-## Security Vulnerabilities
+```bash
+ddev artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. Exécuter les migrations
 
-## License
+```bash
+ddev artisan migrate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 6. Installer les dépendances frontend
+
+```bash
+ddev npm install
+ddev npm run build
+```
+
+### 7. Accéder à l'application
+
+L'application est accessible à l'adresse :
+
+**https://laravel-intervention.ddev.site**
+
+L'interface d'administration Filament est accessible à :
+
+**https://laravel-intervention.ddev.site/admin**
+
+Un compte utilisateur disposant des autorisations nécessaires est requis pour accéder à l'administration.
+
+## Commandes utiles
+
+Démarrer le projet :
+
+```bash
+ddev start
+```
+
+Arrêter le projet :
+
+```bash
+ddev stop
+```
+
+Afficher les informations de l'environnement :
+
+```bash
+ddev describe
+```
+
+Exécuter les tests :
+
+```bash
+ddev artisan test
+```
+
+Vérifier les migrations :
+
+```bash
+ddev artisan migrate:status
+```
+
+Afficher les routes :
+
+```bash
+ddev artisan route:list
+```
+
+Accéder au conteneur :
+
+```bash
+ddev ssh
+```
+
+## Tests
+
+Les tests automatisés peuvent être exécutés avec :
+
+```bash
+ddev artisan test
+```
+
+## Organisation des rôles
+
+- **Administrateur :** gestion globale des utilisateurs et des interventions, affectation des techniciens et supervision.
+- **Technicien :** consultation et suivi des interventions qui lui sont affectées.
+- **Utilisateur :** création et suivi de ses propres interventions, selon les permissions accordées.
+
+## Auteur
+
+**KOUDOUGOU Placide**
+
+Étudiant en Technologie de Génie Informatique.
+
+Projet réalisé dans le cadre de la pratique et du perfectionnement en développement d'applications web.
+
+## Licence
+
+Ce projet est un travail pédagogique et de développement. Les conditions de réutilisation et de distribution doivent être définies par son auteur.
