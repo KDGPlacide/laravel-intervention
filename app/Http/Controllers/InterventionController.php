@@ -44,6 +44,7 @@ class InterventionController extends Controller
             'description' => 'nullable|string',
             'priorite' => 'required|in:basse,normale,haute,urgente',
             'date_intervention' => 'nullable|date',
+            'date_limite' => 'nullable|date|after_or_equal:date_intervention',
         ]);
 
         $user = $request->user();
@@ -80,6 +81,7 @@ class InterventionController extends Controller
             'priorite' => 'required|in:basse,normale,haute,urgente',
             'statut' => 'required|in:en_attente,en_cours,terminee,annulee',
             'date_intervention' => 'nullable|date',
+            'date_limite' => 'nullable|date|after_or_equal:date_intervention',
         ]);
 
         $ancienStatut = $intervention->statut;

@@ -36,7 +36,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()
-            ->route('interventions.index')
+            ->route('dashboard')
             ->with('success', 'Votre compte a été créé avec succès.');
     }
 
@@ -57,7 +57,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('interventions.index'));
+            return redirect()->intended(route('dashboard'));
         }
 
         return back()->withErrors([

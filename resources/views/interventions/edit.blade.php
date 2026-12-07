@@ -101,16 +101,30 @@
 
                 </div>
 
-                <div>
-                    <label for="date_intervention" class="mb-2 block text-sm font-semibold text-slate-700">
-                        Date d'intervention
-                    </label>
-                    <input type="date" id="date_intervention" name="date_intervention"
-                        value="{{ old('date_intervention', $intervention->date_intervention?->format('Y-m-d')) }}"
-                        class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
-                    @error('date_intervention')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    <div>
+                        <label for="date_intervention" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Date d'intervention
+                        </label>
+                        <input type="date" id="date_intervention" name="date_intervention"
+                            value="{{ old('date_intervention', $intervention->date_intervention?->format('Y-m-d')) }}"
+                            class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                        @error('date_intervention')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="date_limite" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Date limite de réalisation
+                        </label>
+                        <input type="date" id="date_limite" name="date_limite"
+                            value="{{ old('date_limite', $intervention->date_limite?->format('Y-m-d')) }}"
+                            class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                        @error('date_limite')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
                 </div>
 
                 <div class="flex flex-col-reverse justify-end gap-3 border-t border-slate-100 pt-6 sm:flex-row">

@@ -62,7 +62,6 @@
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
-
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
                         <label for="priorite" class="mb-2 block text-sm font-semibold text-slate-700">
@@ -88,6 +87,18 @@
                             value="{{ old('date_intervention') }}"
                             class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
                         @error('date_intervention')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="date_limite" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Date limite de réalisation
+                        </label>
+                        <input type="date" id="date_limite" name="date_limite"
+                            value="{{ old('date_limite') }}"
+                            class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                        @error('date_limite')
                             <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>

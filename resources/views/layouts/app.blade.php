@@ -19,17 +19,36 @@
                 <p class="mt-1 text-sm text-slate-400">PRO · Gestion technique</p>
             </div>
 
-            <nav class="flex-1 space-y-2 px-4 py-6">
-                <a href="{{ route('interventions.index') }}"
-                    class="block rounded-lg bg-blue-600 px-4 py-3 font-medium text-white">
-                    <span>Tableau des interventions</span>
-                </a>
 
-                <a href="{{ route('interventions.create') }}"
-                    class="block rounded-lg px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white">
-                    Nouvelle intervention
-                </a>
-            </nav>
+<nav class="flex-1 space-y-2 px-4 py-6">
+
+    {{-- Tableau de bord --}}
+    <a href="{{ route('dashboard') }}"
+        class="block rounded-lg px-4 py-3 font-medium transition
+        {{ request()->routeIs('dashboard') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+        Tableau de bord
+    </a>
+
+    {{-- Liste des interventions --}}
+    @can('voir interventions')
+        <a href="{{ route('interventions.index') }}"
+            class="block rounded-lg px-4 py-3 font-medium transition
+            {{ request()->routeIs('interventions.index') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+            Tableau des interventions
+        </a>
+    @endcan
+
+    {{-- Création d'une intervention --}}
+    @can('creer interventions')
+        <a href="{{ route('interventions.create') }}"
+            class="block rounded-lg px-4 py-3 font-medium transition
+            {{ request()->routeIs('interventions.create') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+            Nouvelle intervention
+        </a>
+    @endcan
+
+</nav>
+
 
             <div class="border-t border-slate-700 p-5 text-sm text-slate-400">
                 Application de gestion<br>
@@ -50,9 +69,6 @@
                         <p class="mt-1 text-sm text-slate-500">
                             Suivi et administration des interventions
                         </p>
-                         <p class="mt-2 font-bold text-blue-600">
-    {{ auth()->check() ? 'SESSION CONNECTÉE' : 'SESSION NON CONNECTÉE' }}
-</p>
                     </div>
 
                     @auth

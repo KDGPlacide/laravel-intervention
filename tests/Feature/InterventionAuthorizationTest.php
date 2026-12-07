@@ -3,8 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\Intervention;
+use App\Models\InterventionHistorique;
 use App\Models\User;
+use App\Notifications\InterventionNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
@@ -64,8 +67,7 @@ class InterventionAuthorizationTest extends TestCase
     {
         $user = $this->createUserWithRole('Technicien');
 
-        $response = $this->actingAs($user)
-            ->get('/interventions');
+        $response = $this->actingAs($user)->get('/interventions');
 
         $response->assertOk();
     }
@@ -74,14 +76,13 @@ class InterventionAuthorizationTest extends TestCase
     {
         $user = $this->createUserWithRole('Utilisateur');
 
-        $response = $this->actingAs($user)
-            ->post('/interventions', [
-                'reference' => 'TEST-001',
-                'titre' => 'Intervention de test',
-                'description' => 'Test des autorisations',
-                'priorite' => 'normale',
-                'date_intervention' => '2026-12-04',
-            ]);
+        $response = $this->actingAs($user)->post('/interventions', [
+            'reference' => 'TEST-001',
+            'titre' => 'Intervention de test',
+            'description' => 'Test des autorisations',
+            'priorite' => 'normale',
+            'date_intervention' => '2026-12-04',
+        ]);
 
         $response->assertForbidden();
 
@@ -110,6 +111,99 @@ class InterventionAuthorizationTest extends TestCase
 
         $this->assertDatabaseHas('interventions', [
             'id' => $intervention->id,
+        ]);
+    }
+
+    public function test_technicien_peut_creer_une_intervention_et_recevoir_une_notification(): void
+    {
+        Notification::fake();
+
+        $user = $this->createUserWithRole('Technicien');
+
+        $response = $this->actingAs($user)->post('/interventions', [
+            'reference' => 'TEST-003',
+            'titre' => 'Nouvelle intervention',
+            'description' => 'Test de création',
+            'priorite' => 'haute',
+            'date_intervention' => '2026-12-07',
+        ]);
+
+        $response->assertRedirect(route('interventions.index'));
+
+        $this->assertDatabaseHas('interventions', [
+            'reference' => 'TEST-003',
+            'titre' => 'Nouvelle intervention',
+            'user_id' => $user->id,
+        ]);
+
+        Notification::assertSentTo(
+            $user,
+            InterventionNotification::class
+        );
+    }
+
+    public function test_changement_de_statut_enregistre_un_historique_et_notifie_le_createur(): void
+    {
+        Notification::fake();
+
+        $user = $this->createUserWithRole('Technicien');
+
+        $intervention = $user->interventions()->create([
+            'reference' => 'TEST-004',
+            'titre' => 'Intervention à modifier',
+            'description' => 'Test de changement de statut',
+            'priorite' => 'normale',
+            'statut' => 'en_attente',
+            'date_intervention' => '2026-12-07',
+        ]);
+
+        $response = $this->actingAs($user)->put(
+            '/interventions/' . $intervention->id,
+            [
+                'titre' => 'Intervention à modifier',
+                'description' => 'Test de changement de statut',
+                'priorite' => 'normale',
+                'statut' => 'en_cours',
+                'date_intervention' => '2026-12-07',
+            ]
+        );
+
+        $response->assertRedirect(route('interventions.index'));
+
+        $this->assertDatabaseHas('interventions', [
+            'id' => $intervention->id,
+            'statut' => 'en_cours',
+        ]);
+
+        $this->assertDatabaseHas('intervention_historiques', [
+            'intervention_id' => $intervention->id,
+            'user_id' => $user->id,
+            'ancien_statut' => 'en_attente',
+            'nouveau_statut' => 'en_cours',
+        ]);
+
+        Notification::assertSentTo(
+            $user,
+            InterventionNotification::class
+        );
+    }
+
+    public function test_creation_refuse_une_priorite_invalide(): void
+    {
+        $user = $this->createUserWithRole('Technicien');
+
+        $response = $this->actingAs($user)->post('/interventions', [
+            'reference' => 'TEST-005',
+            'titre' => 'Intervention invalide',
+            'description' => 'Test de validation',
+            'priorite' => 'exceptionnelle',
+            'date_intervention' => '2026-12-07',
+        ]);
+
+        $response->assertSessionHasErrors('priorite');
+
+        $this->assertDatabaseMissing('interventions', [
+            'reference' => 'TEST-005',
         ]);
     }
 }

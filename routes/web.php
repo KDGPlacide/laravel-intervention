@@ -3,6 +3,7 @@ use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InterventionController;
+use App\Http\Controllers\DashboardController;
 
 // Accueil
 Route::get('/', function () {
@@ -31,6 +32,9 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 // Interventions : utilisateurs connectés
 Route::middleware('auth')->group(function () {
+// Tableau de bord
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->name('dashboard');
 
     // Notifications
 Route::get('/notifications', [NotificationController::class, 'index'])
